@@ -1,16 +1,73 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#51418a"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon-192.png"><title>Sudoku Studio</title><style>body{font:16px system-ui;background:#f5f4f8;color:#242136;max-width:900px;margin:30px auto;padding:16px}h1{margin-bottom:4px}section{background:white;border:1px solid #ddd9e5;border-radius:14px;padding:20px;margin:16px 0}label{display:inline-block;margin:8px 14px 8px 0}select,input,button{font:inherit;padding:8px;border:1px solid #bbb;border-radius:7px}button{cursor:pointer;background:#51418a;color:white;border:0;margin:4px}button:disabled{opacity:.5}#preview svg{width:100%;max-height:720px}small{color:#625d70} @page{size:5.5in 8.5in;margin:0} @media print{body{background:white;margin:0}header,section.controls{display:none}section{border:0}#preview{padding:0;margin:0}#preview svg{width:5.5in;height:8.5in;max-height:none;display:block}body{padding:0}}@media screen and (max-width:700px){body{margin:0;padding:12px}section{padding:14px}label{display:block;margin:12px 0}button,select,input{min-height:44px;box-sizing:border-box;font-size:16px}button{max-width:100%}#preview{overflow:auto}select{max-width:100%}} #navigation{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#eeebf7;padding:12px;border-radius:10px}#jump{width:75px}#overview{display:flex;gap:8px;overflow-x:auto;padding:8px 0}#overview button{flex:none;background:white;color:#242136;border:1px solid #bbb;padding:5px}#overview button[aria-current=true]{border:3px solid #51418a}#overview svg{display:block;width:65px;height:100px} </style><header><h1>Sudoku Studio</h1><small>Web-App · Version 1.0</small></header><section class="controls"><fieldset><legend>Buchkonfigurator</legend><label><input type="checkbox" id="mixed"> Gemischtes Buch</label><div id="mixfields" hidden><label>Leicht <input id="mix0" type="number" min="0" max="300" value="50" style="width:75px"></label><label>Mittel <input id="mix1" type="number" min="0" max="300" value="50" style="width:75px"></label><label>Schwer <input id="mix2" type="number" min="0" max="300" value="50" style="width:75px"></label><label>Extrem <input id="mix3" type="number" min="0" max="300" value="20" style="width:75px"></label><label>Triple <input id="mix4" type="number" min="0" max="300" value="10" style="width:75px"></label><label>Samurai <input id="mix5" type="number" min="0" max="300" value="10" style="width:75px"></label><label>Multi-Sudoku Dichtestufe <select id="multilevel"><option value=".52">Leicht</option><option value=".43" selected>Mittel</option><option value=".36">Schwer</option><option value=".29">Extrem</option></select></label><label>Multi-Lösungen pro Seite <select id="multisol"><option>1</option><option selected>2</option></select></label><p id="estimate"></p></div></fieldset><label>Rätseltyp <select id="type"><option value="classic">Klassisch 9×9</option><option value="triple">Triple – Treppenform</option><option value="samurai">Samurai – 5 Raster</option></select></label><label>Seitenlayout <select id="perpage"><option value="1">1 Sudoku pro Seite</option><option value="2">2 Sudokus pro Seite</option></select></label><label>Schwierigkeit <select id="level"><option value=".52">Leicht</option><option value=".43">Mittel</option><option value=".36">Schwer</option><option value=".29">Extrem (fortgeschritten / Logik offen)</option></select></label><label>Zahlengrösse <input id="font" type="number" min="12" max="30" value="23" style="width:65px"></label><label>Linienstärke <input id="line" type="number" min="0.5" max="3" step="0.25" value="1" style="width:65px"></label><label>Schrift <select id="family"><option>Arial</option><option>Verdana</option><option>Georgia</option></select></label><label><input type="checkbox" id="bold"> Fett</label><label>Anzahl Rätsel <input id="count" type="number" min="1" max="200" value="10" style="width:75px"></label><label>Startnummer <input id="start" type="number" min="1" value="1" style="width:75px"></label><label>Lösungen pro Seite <select id="solpage"><option>1</option><option>2</option><option>4</option><option>6</option><option selected>8</option></select></label><label>Format <select id="format"><option value="5.5,8.5">5.5 × 8.5 Zoll</option><option value="6,9">6 × 9 Zoll</option><option value="8.2677,11.6929">A4</option><option value="custom">Individuell</option></select></label><label>Breite / Höhe (Zoll) <input id="width" type="number" value="5.5" min="3" max="15" step=".1" style="width:65px"> <input id="height" type="number" value="8.5" min="3" max="15" step=".1" style="width:65px"></label><label>Rand (Zoll) <input id="margin" type="number" value="0.5" min=".2" max="1" step=".05" style="width:65px"></label><label>Klassische Rätselgrösse (%) <input id="classicSize" type="number" min="65" max="100" value="90" step="5" style="width:65px"></label><label>Abstand (Zoll) <input id="gap" type="number" value="0.2" min=".05" max="1" step=".05" style="width:65px"></label><fieldset><legend>Seitendesign</legend><label><input type="checkbox" id="difficulty" checked> Schwierigkeit in Überschrift</label><label>Überschriftengrösse (%) <input id="heading" type="number" min="60" max="150" value="100" style="width:75px"></label><label>Ausgangszahlen (Lösung) <select id="shade"><option value="#e8e8e8">Hellgrau</option><option value="#d5d5d5">Grau</option><option value="white">Weiss</option></select></label><label><input type="checkbox" id="numbers"> Seitenzahlen aussen</label><label>Erste Rätselseite <input id="firstpage" type="number" min="1" max="9999" value="1" style="width:75px"></label></fieldset><details><summary>KDP-Buchmodus</summary>
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#51418a"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon-192.png"><title>Sudoku Studio</title><style>[hidden]{display:none!important}body{font:16px system-ui;background:#f5f4f8;color:#242136;max-width:900px;margin:30px auto;padding:16px}h1{margin-bottom:4px}section{background:white;border:1px solid #ddd9e5;border-radius:14px;padding:20px;margin:16px 0}label{display:inline-block;margin:8px 14px 8px 0}select,input,button{font:inherit;padding:8px;border:1px solid #bbb;border-radius:7px}button{cursor:pointer;background:#51418a;color:white;border:0;margin:4px}button:disabled{opacity:.5}#preview svg{width:100%;max-height:720px}small{color:#625d70} @page{size:5.5in 8.5in;margin:0} @media print{body{background:white;margin:0}header,section.controls{display:none}section{border:0}#preview{padding:0;margin:0}#preview svg{width:5.5in;height:8.5in;max-height:none;display:block}body{padding:0}}@media screen and (max-width:700px){body{margin:0;padding:12px}section{padding:14px}label{display:block;margin:12px 0}button,select,input{min-height:44px;box-sizing:border-box;font-size:16px}button{max-width:100%}#preview{overflow:auto}select{max-width:100%}} #navigation{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#eeebf7;padding:12px;border-radius:10px}#jump{width:75px}#overview{display:flex;gap:8px;overflow-x:auto;padding:8px 0}#overview button{flex:none;background:white;color:#242136;border:1px solid #bbb;padding:5px}#overview button[aria-current=true]{border:3px solid #51418a}#overview svg{display:block;width:65px;height:100px} </style><header><h1>Sudoku Studio</h1><small>Web-App · Version 1.0.3</small></header><section class="controls"><fieldset><legend>Buchkonfigurator</legend><label><input type="checkbox" id="mixed"> Gemischtes Buch</label><div id="mixfields" hidden><label>Leicht <input id="mix0" type="number" min="0" max="300" value="50" style="width:75px"></label><label>Mittel <input id="mix1" type="number" min="0" max="300" value="60" style="width:75px"></label><label>Schwer <input id="mix2" type="number" min="0" max="300" value="60" style="width:75px"></label><label>Extrem <input id="mix3" type="number" min="0" max="300" value="40" style="width:75px"></label><label>Triple <input id="mix4" type="number" min="0" max="300" value="20" style="width:75px"></label><label>Samurai <input id="mix5" type="number" min="0" max="300" value="20" style="width:75px"></label><label><input type="checkbox" id="multitech" checked> Triple und Samurai nach Lösungstechniken auswählen</label>
+<div id="multiquotas"></div><div id="multidensity" hidden><label>Multi-Sudoku Dichtestufe <select id="multilevel"><option value=".52">Leicht</option><option value=".43" selected>Mittel</option><option value=".36">Schwer</option><option value=".29">Extrem</option></select></label></div><label>Multi-Lösungen pro Seite <select id="multisol"><option>1</option><option selected>2</option></select></label><p id="estimate"></p></div></fieldset><label>Rätseltyp <select id="type"><option value="classic">Klassisch 9×9</option><option value="triple">Triple – Treppenform</option><option value="samurai">Samurai – 5 Raster</option></select></label><label>Seitenlayout <select id="perpage"><option value="1">1 Sudoku pro Seite</option><option value="2" selected>2 Sudokus pro Seite</option></select></label><label>Schwierigkeit <select id="level"><option value=".52">Leicht</option><option value=".43">Mittel</option><option value=".36">Schwer</option><option value=".29">Extrem (fortgeschritten)</option></select></label><label>Zahlengrösse <input id="font" type="number" min="12" max="30" value="23" style="width:65px"></label><label>Linienstärke <input id="line" type="number" min="0.5" max="3" step="0.25" value="1" style="width:65px"></label><label>Schrift <select id="family"><option>Arial</option><option>Verdana</option><option>Georgia</option></select></label><label><input type="checkbox" id="bold"> Fett</label><label>Anzahl Rätsel <input id="count" type="number" min="1" max="200" value="10" style="width:75px"></label><label>Startnummer <input id="start" type="number" min="1" value="1" style="width:75px"></label><label>Lösungen pro Seite <select id="solpage"><option>1</option><option>2</option><option>4</option><option>6</option><option selected>8</option></select></label><label>Format <select id="format"><option value="5.5,8.5">5.5 × 8.5 Zoll</option><option value="6,9">6 × 9 Zoll</option><option value="8.2677,11.6929">A4</option><option value="custom">Individuell</option></select></label><label>Breite / Höhe (Zoll) <input id="width" type="number" value="5.5" min="3" max="15" step=".1" style="width:65px"> <input id="height" type="number" value="8.5" min="3" max="15" step=".1" style="width:65px"></label><label>Rand (Zoll) <input id="margin" type="number" value="0.5" min=".2" max="1" step=".05" style="width:65px"></label><label>Klassische Rätselgrösse (%) <input id="classicSize" type="number" min="65" max="100" value="90" step="5" style="width:65px"></label><label>Abstand (Zoll) <input id="gap" type="number" value="0.2" min=".05" max="1" step=".05" style="width:65px"></label><fieldset><legend>Seitendesign</legend><label><input type="checkbox" id="difficulty" checked> Schwierigkeit in Überschrift</label><label>Lösungstitelgrösse (%) <input id="heading" type="number" min="60" max="150" value="100" style="width:75px"></label><label>Ausgangszahlen (Lösung) <select id="shade"><option value="#d9d9d9">Druckgrau (#D9D9D9)</option><option value="#e8e8e8">Hellgrau (#E8E8E8)</option><option value="#e5e5e5">Hellgrau (#E5E5E5)</option><option value="#d5d5d5">Grau</option><option value="white">Weiss</option></select></label><label><input type="checkbox" id="numbers"> Seitenzahlen aussen</label><label>Erste Rätselseite <input id="firstpage" type="number" min="1" max="9999" value="1" style="width:75px"></label></fieldset><details><summary>KDP-Buchmodus</summary>
 <label><input id="kdp" type="checkbox"> PDF als KDP-Innenteil ohne Beschnitt</label>
-<label><input id="kdpcover" type="checkbox"> Titelseite</label>
+<label><input id="kdpcover" type="checkbox" checked> Titelseite</label>
 <label>Titel <input id="kdptitle" maxlength="36" value="Sudoku Studio"></label>
-<label><input id="kdpguide" type="checkbox"> Anleitungsseite</label>
+<label><input id="kdpguide" type="checkbox" checked> Anleitungsseite</label>
 <small>KDP-PDF mit gespiegelten Rändern und Seitenzahlen aussen. Einleitungsseiten zählen mit und bleiben ohne sichtbare Nummer.</small>
 </details><p><button id="generate">Sammlung generieren</button><button id="toggle">Lösung anzeigen</button></p><p><strong>Einzelseite:</strong> <button id="svg">SVG speichern</button><button id="png">PNG speichern</button></p><p><strong>Gesamte Sammlung:</strong> <button id="allpdf">PDF herunterladen</button><button id="printpdf">Drucken</button><button id="allsvg">Alle Seiten als SVG (ZIP)</button><button id="allpng">Alle Seiten als PNG (ZIP)</button></p><progress id="progress" value="0" max="1" style="width:100%"></progress><div id="status" role="status">Bereit – klicke auf Sammlung generieren. Falls diese Meldung bleibt, öffne die heruntergeladene HTML-Datei in Chrome oder Edge statt in der Dateivorschau.</div><small>Bewertung nach angewandten Techniken für alle Raster. «Logik offen» bedeutet, dass die Techniken die eindeutige Lösung nicht vollständig herleiten. Bei Multi-Sudokus steuert die Dichtestufe die Generierung. Einzelexport: sichtbare Seite. Gesamtexport: alle Rätsel und Lösungen. Bei grossen Sammlungen kann die Generierung länger dauern.</small></section><section class="controls"><div id="quality" role="status">Noch keine geprüfte Sammlung</div><button id="report">Prüfprotokoll + Rätseldaten (JSON)</button><div id="summary">Noch keine Sammlung</div><div id="navigation"><button id="prev">← Zurück</button><strong id="pageinfo">Seite –</strong><button id="next">Weiter →</button><label>Gehe zu Seite <input id="jump" type="number" min="1" value="1"></label><button id="go">Anzeigen</button></div><details id="thumbdetails"><summary>Seitenübersicht öffnen</summary><div id="overview"></div></details></section><section id="preview"></section><script>
-const releaseVersion = "1.0";
+const releaseVersion = "1.0.3";
 const $=id=>document.getElementById(id), shuffle=a=>{for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}, layouts={classic:[[0,0]],triple:[[0,0],[6,6],[12,12]],samurai:[[0,0],[0,12],[6,6],[12,0],[12,12]]};let model,answer,puzzle,show=false,items=[],page=0;
 function build(offsets){let cells=[],map=new Map(),units=[],grids=[];for(let [r,c] of offsets){let g=Array.from({length:9},(_,y)=>Array.from({length:9},(_,x)=>{let k=(r+y)+','+(c+x);if(!map.has(k)){map.set(k,cells.length);cells.push([r+y,c+x])}return map.get(k)}));grids.push(g);for(let i=0;i<9;i++){units.push(g[i]);units.push(g.map(row=>row[i]));units.push(Array.from({length:9},(_,j)=>g[3*Math.floor(i/3)+Math.floor(j/3)][3*(i%3)+j%3]))}}let peers=cells.map(()=>new Set());for(let u of units)for(let i of u)for(let j of u)if(i!==j)peers[i].add(j);return {cells,units,peers:peers.map(s=>[...s]),offsets,grids}}
-function solve(m,initial,limit=2,random=false,budget=250000){if(initial.some((d,i)=>d && (d<1||d>9||m.peers[i].some(j=>initial[j]===d))))return {count:0,first:null,aborted:false};let a=initial.slice(),count=0,first=null,nodes=0,aborted=false;function rec(){if(++nodes>budget){aborted=true;return}let best=-1,opts=null;for(let i=0;i<a.length;i++)if(!a[i]){let mask=511;for(let j of m.peers[i])if(a[j])mask&=~(1<<(a[j]-1));let o=[];for(let d=1;d<=9;d++)if(mask&(1<<(d-1)))o.push(d);if(!o.length)return;if(!opts||o.length<opts.length){best=i;opts=o;if(o.length===1)break}}if(best<0){count++;if(!first)first=a.slice();return}if(random)shuffle(opts);for(let d of opts){a[best]=d;rec();a[best]=0;if(count>=limit||aborted)return}}rec();return {count,first,aborted}}
-function full(m){let a=Array(m.cells.length).fill(0);for(let g of m.grids){let local=build([[0,0]]), seed=g.flat().map(i=>a[i]), s=solve(local,seed,1,true);if(!s.first)return null;g.flat().forEach((i,j)=>a[i]=s.first[j])}return a}
-const techniqueNames = ['nakedSingle','hiddenSingle','nakedPair','hiddenPair','blockLine','xWing','swordfish','xyWing'];
+function solve(model,initial,limit=2,random=false,budget=250000) {
+  const board=initial.slice(), used=model.units.map(()=>0);
+  const membership=model.membership??=board.map((_,i)=>model.units.flatMap((unit,j)=>unit.includes(i)?[j]:[]));
+  for (const [i,d] of board.entries()) {
+    if (!d) continue;
+    if (!Number.isInteger(d) || d<1 || d>9) return {count:0,first:null,aborted:false};
+    const bit=1<<(d-1);
+    for (const j of membership[i]) {
+      if (used[j]&bit) return {count:0,first:null,aborted:false};
+      used[j]|=bit;
+    }
+  }
+  let count=0,first=null,nodes=0,aborted=false;
+  function search() {
+    if (++nodes>budget) { aborted=true;return; }
+    let best=-1,bestMask=0,fewest=10;
+    for (let i=0;i<board.length;i++) {
+      if (board[i]) continue;
+      let mask=511;
+      for (const j of membership[i]) mask&=~used[j];
+      if (!mask) return;
+      const size=popcount(mask);
+      if (size>=fewest) continue;
+      best=i;bestMask=mask;fewest=size;
+      if (size===1) break;
+    }
+    if (best<0) {
+      count++;
+      if (!first) first=board.slice();
+      return;
+    }
+    const options=[...bits(bestMask)];
+    if (random) shuffle(options);
+    for (const bit of options) {
+      board[best]=digit(bit);
+      for (const j of membership[best]) used[j]|=bit;
+      search();
+      for (const j of membership[best]) used[j]&=~bit;
+      board[best]=0;
+      if (count>=limit || aborted) return;
+    }
+  }
+  search();
+  return {count,first,aborted};
+}
+function full(model,initial) {
+  const answer=initial?.slice()??Array(model.cells.length).fill(0);
+  const middle=(model.grids.length-1)/2;
+  const ordered=[model.grids[middle],...model.grids.filter((_,i)=>i!==middle)];
+  const local=build(layouts.classic);
+  for (const grid of ordered) {
+    const cells=grid.flat();
+    const result=solve(local,cells.map(i=>answer[i]),1,true);
+    if (!result.first) return null;
+    cells.forEach((i,j)=>{answer[i]=result.first[j];});
+  }
+  return answer;
+}
+const techniqueNames = ['nakedSingle','hiddenSingle','nakedPair','hiddenPair','blockLine','xWing','swordfish','xyWing','nakedTriple','hiddenTriple','nakedQuad','hiddenQuad','xyzWing','wWing','skyscraper','twoStringKite','simpleColoring'];
 const bits = function*(mask) {
   while (mask) {
     const bit = mask & -mask;
@@ -21,6 +78,14 @@ const bits = function*(mask) {
 const digit = bit => Math.log2(bit) + 1;
 const singleBit = mask => mask !== 0 && (mask & (mask - 1)) === 0;
 const pairMask = mask => mask !== 0 && singleBit(mask & (mask - 1));
+function popcount(mask) {
+  let count=0;
+  for (;mask;mask&=mask-1) count++;
+  return count;
+}
+function* pairs(values) {
+  for (let i=0;i<values.length;i++) for (let j=i+1;j<values.length;j++) yield [values[i],values[j]];
+}
 const modelGeometry = new WeakMap();
 
 function geometry(model) {
@@ -132,10 +197,124 @@ function logic(model, puzzle, trace = false) {
     }
     return false;
   }
+  function subsets(size, hidden) {
+    const name=(hidden?'hidden':'naked')+(size===3?'Triple':'Quad');
+    for (const unit of units) {
+      const active=unit.filter(i=>masks[i]);
+      if (active.length<=size) continue;
+      const entries=hidden
+        ? [...bits(511)].map(bit=>[bit,active.reduce((positions,i,j)=>positions|((masks[i]&bit)?1<<j:0),0)])
+        : active.map(i=>[i,masks[i]]);
+      const options=entries.filter(([,mask])=>mask && popcount(mask)<=size);
+      function search(start, selected, union, selectedDigits) {
+        if (selected.length===size) {
+          if (popcount(union)!==size) return false;
+          if (hidden) {
+            const source=active.filter((_,j)=>union & (1<<j));
+            return eliminate(name,source,source,511 ^ selectedDigits);
+          }
+          return eliminate(name,selected,active.filter(i=>!selected.includes(i)),union);
+        }
+        for (let j=start;j<=options.length-size+selected.length;j++) {
+          const [id,mask]=options[j], combined=union|mask;
+          if (popcount(combined)<=size &&
+              search(j+1,[...selected,id],combined,hidden?selectedDigits|id:0)) return true;
+        }
+        return false;
+      }
+      if (search(0,[],0,0)) return true;
+    }
+    return false;
+  }
+
+  function xyzWing() {
+    for (let pivot=0;pivot<masks.length;pivot++) {
+      if (popcount(masks[pivot])!==3) continue;
+      const wings=model.peers[pivot].filter(i=>pairMask(masks[i]) && (masks[i]&masks[pivot])===masks[i]);
+      for (const [a,b] of pairs(wings)) {
+        if ((masks[a]|masks[b])!==masks[pivot]) continue;
+        const common=masks[a]&masks[b];
+        const targets=model.peers[pivot].filter(i=>peers[a].has(i) && peers[b].has(i));
+        if (eliminate('xyzWing',[pivot,a,b],targets,common)) return true;
+      }
+    }
+    return false;
+  }
+
+  function linkTechniques() {
+    const bivalue=masks.map((mask,i)=>pairMask(mask)?i:-1).filter(i=>i>=0);
+    for (const bit of bits(511)) {
+      const hits=line=>line.filter(i=>masks[i]&bit);
+      const links=units.map(hits).filter(line=>line.length===2);
+      // W-Wing: the two ends of a strong link exclude one shared wing digit jointly.
+      const matches=bivalue.filter(i=>masks[i]&bit);
+      for (const [a,b] of pairs(matches)) {
+        if (masks[a]!==masks[b] || peers[a].has(b)) continue;
+        for (const link of links) for (const [c,d] of [link,[link[1],link[0]]]) {
+          if ([c,d].includes(a) || [c,d].includes(b) || !peers[a].has(c) || !peers[b].has(d)) continue;
+          if (eliminate('wWing',[a,b,c,d],model.peers[a].filter(i=>peers[b].has(i)),masks[a]^bit)) return true;
+        }
+      }
+      for (const grid of model.grids) {
+        const rows=grid.map(hits).filter(line=>line.length===2);
+        const cols=grid[0].map((_,c)=>hits(grid.map(row=>row[c]))).filter(line=>line.length===2);
+        const positions=new Map(grid.flatMap((row,r)=>row.map((i,c)=>[i,[r,c]])));
+        const block=i=>positions.get(i).map(x=>Math.floor(x/3)).join(',');
+        for (const [axis,lines] of [[1,rows],[0,cols]]) {
+          for (const [first,second] of pairs(lines)) {
+            for (const [a,b] of [first,[first[1],first[0]]]) for (const [c,d] of [second,[second[1],second[0]]]) {
+              if (positions.get(a)[axis]!==positions.get(c)[axis] ||
+                  positions.get(b)[axis]===positions.get(d)[axis]) continue;
+              if (eliminate('skyscraper',[a,b,c,d],model.peers[b].filter(i=>peers[d].has(i)),bit)) return true;
+            }
+          }
+        }
+        for (const row of rows) for (const col of cols) {
+          if (row.some(i=>col.includes(i))) continue;
+          for (const [a,b] of [row,[row[1],row[0]]]) for (const [c,d] of [col,[col[1],col[0]]]) {
+            if (block(a)!==block(c) || block(a)===block(b) || block(c)===block(d)) continue;
+            if (eliminate('twoStringKite',[a,b,c,d],model.peers[b].filter(i=>peers[d].has(i)),bit)) return true;
+          }
+        }
+      }
+      // Simple Coloring uses only conjugate links for a single candidate digit.
+      const graph=new Map();
+      for (const [a,b] of links) {
+        if (!graph.has(a)) graph.set(a,new Set());
+        if (!graph.has(b)) graph.set(b,new Set());
+        graph.get(a).add(b);
+        graph.get(b).add(a);
+      }
+      const seen=new Set();
+      for (const root of graph.keys()) {
+        if (seen.has(root)) continue;
+        const colors=new Map([[root,0]]);
+        let consistent=true;
+        for (const [i,color] of colors) {
+          seen.add(i);
+          for (const j of graph.get(i)) {
+            if (!colors.has(j)) colors.set(j,1-color);
+            else if (colors.get(j)===color) consistent=false;
+          }
+        }
+        if (!consistent || colors.size<3) continue;
+        const groups=[0,1].map(color=>[...colors.keys()].filter(i=>colors.get(i)===color));
+        for (const group of groups) {
+          if ([...pairs(group)].some(([a,b])=>peers[a].has(b)) &&
+              eliminate('simpleColoring',[...colors.keys()],group,bit)) return true;
+        }
+        const targets=masks.flatMap((mask,i)=>mask&bit && !colors.has(i) &&
+          groups.every(group=>group.some(j=>peers[i].has(j)))?[i]:[]);
+        if (eliminate('simpleColoring',[...colors.keys()],targets,bit)) return true;
+      }
+    }
+    return false;
+  }
   while (board.includes(0)) {
     const contradiction = board.some((d,i)=>d?model.peers[i].some(j=>board[j]===d):!masks[i]) ||
       units.some(unit=>unit.reduce((mask,i)=>mask|(board[i]?1<<(board[i]-1):masks[i]),0)!==511);
-    if (contradiction || !(basic() || fish(2) || fish(3) || wing())) break;
+    if (contradiction || !(basic() || fish(2) || fish(3) || wing() ||
+      subsets(3,false) || subsets(3,true) || subsets(4,true) || subsets(4,false) || xyzWing() || linkTechniques())) break;
   }
   const unsolvedCells = board.filter(d=>!d).length;
   return {status:unsolvedCells?'incomplete':'solved',tier:unsolvedCells?null:tier,highestAppliedTier:tier,unsolvedCells,counts,...(trace?{steps,board}:{})};
@@ -145,14 +324,100 @@ function rate(model,puzzle) {
   return logic(model,puzzle).tier ?? 4;
 }
 function matchesTier(actual,requested) {
-  return requested===3 ? actual>=3 : actual===requested;
+  return actual===requested;
 }
-function candidate(m,density,desired){let a=full(m);if(!a)return null;let p=a.slice(),target=Math.ceil(p.length*density),remaining=p.length;for(let i of shuffle(p.map((_,i)=>i))){if(remaining<=target)break;let old=p[i];p[i]=0;let s=solve(m,p,2,false,18000);if(s.count!==1||s.aborted)p[i]=old;else remaining--;if(desired!==null&&remaining<=45&&matchesTier(rate(m,p),desired))return {a,p}}return desired===null||matchesTier(rate(m,p),desired)?{a,p}:null}
-function plan(){let levels=[.52,.43,.36,.29];if(!$('mixed').checked)return Array.from({length:Math.max(1,Math.min(200,Math.floor(Number($('count').value)||1)))},()=>({type:$('type').value,density:Number($('level').value)}));return Array.from({length:6},(_,i)=>Array.from({length:Math.max(0,Math.min(300,Math.floor(Number($('mix'+i).value)||0)))},()=>({type:i<4?'classic':i===4?'triple':'samurai',density:i<4?levels[i]:Number($('multilevel').value)}))).flat()}
+const levels = [.52,.43,.36,.29];
+const difficultyNames = ['Leicht','Mittel','Schwer','Extrem'];
+for (const type of ['triple','samurai']) {
+  const row = document.createElement('div');
+  const name = type === 'triple' ? 'Triple' : 'Samurai';
+  row.innerHTML = difficultyNames.map((difficulty,tier) =>
+    `<label>${name} ${difficulty} <input id="${type}${tier}" type="number" min="0" max="300" value="5" style="width:75px"></label>`).join('');
+  $('multiquotas').append(row);
+}
+function targetedMulti(model,tier) {
+  // Start with a technique-rated outer grid, then independently rate the whole puzzle.
+  const local=build(layouts.classic);
+  const center=model.grids[(model.grids.length-1)/2].flat();
+  const outer=model.grids.filter((_,i)=>i!==(model.grids.length-1)/2);
+  const focus=outer[Math.floor(Math.random()*outer.length)].flat();
+  const fixed=new Set(focus.flatMap((i,j)=>center.includes(i)?[j]:[]));
+  const core=candidate(local,.26,tier,true,fixed);
+  if (!core) return null;
+  const seed=Array(model.cells.length).fill(0);
+  focus.forEach((i,j)=>seed[i]=core.a[j]);
+  const a=full(model,seed);
+  if (!a) return null;
+  const p=a.slice(), protectedCells=new Set(focus);
+  focus.forEach((i,j)=>p[i]=core.p[j]);
+  if (rate(model,p)!==tier) return null;
+  let remaining=p.filter(Boolean).length;
+  for (const i of shuffle(p.map((_,i)=>i).filter(i=>!protectedCells.has(i)))) {
+    if (remaining<=Math.ceil(p.length*.43)) break;
+    if (p[i] && popcount(model.peers[i].reduce((mask,j)=>p[j]?mask&~(1<<(p[j]-1)):mask,511))===1) {
+      p[i]=0;
+      remaining--;
+    }
+  }
+  return rate(model,p)===tier ? {a,p} : null;
+}
+function candidate(m,density,desired,strict=false,fixed=new Set()) {
+  const a=full(m);
+  if (!a) return null;
+  const p=a.slice();
+  const target=Math.ceil(p.length*density);
+  const multi=m.grids.length>1;
+  const firstRating=multi ? Math.ceil(p.length*[.52,.49,.46,.43][desired]) : 45;
+  let remaining=p.length;
+  const matches=() => {
+    const tier=rate(m,p);
+    return strict ? tier===desired : matchesTier(tier,desired);
+  };
+  for (const i of shuffle(p.map((_,i)=>i).filter(i=>!fixed.has(i)))) {
+    if (remaining<=target) break;
+    const old=p[i];
+    p[i]=0;
+    const search=solve(m,p,2,false,18000);
+    if (search.count!==1 || search.aborted) {
+      p[i]=old;
+      continue;
+    }
+    remaining--;
+    if (desired!==null && remaining<=firstRating &&
+        (!multi || remaining % 4 === 0 || remaining===target) && matches()) return {a,p};
+  }
+  return desired===null || matches() ? {a,p} : null;
+}
+function copies(count,job) {
+  return Array.from({length:Math.max(0,Math.min(300,Math.floor(Number(count)||0)))},()=>job);
+}
+function plan() {
+  if (!$('mixed').checked) {
+    const type=$('type').value, density=Number($('level').value);
+    return copies(Math.max(1,Math.min(200,Number($('count').value)||1)),
+      {type,density,desired:type==='classic'?levels.indexOf(density):null});
+  }
+  const classic=levels.flatMap((density,desired)=>copies($('mix'+desired).value,{type:'classic',density,desired}));
+  const multi=['triple','samurai'].flatMap((type,i)=>{
+    if (!$('multitech').checked) return copies($('mix'+(i+4)).value,{type,density:Number($('multilevel').value),desired:null});
+    return [.48,.33,.26,.23].flatMap((density,desired)=>copies($(type+desired).value,{type,density,desired,strict:true}));
+  });
+  return [...classic,...multi];
+}
+function updateMultiControls() {
+  const strict=$('multitech').checked;
+  $('multiquotas').hidden=!strict;
+  $('multidensity').hidden=strict;
+  for (const id of ['mix4','mix5']) $(id).closest('label').hidden=strict;
+  estimate();
+}
+$('multitech').addEventListener('change',updateMultiControls);
+for (const input of $('multiquotas').querySelectorAll('input')) input.addEventListener('input',estimate);
 function paginate(list,solution){let out=[];for(let i=0;i<list.length;){let type=list[i].type,n=type==='classic'?Number($(solution?'solpage':'perpage').value):solution?Number($('multisol').value):1;let end=i;while(end<list.length&&end<i+n&&list[end].type===type)end++;out.push({start:i,items:list.slice(i,end),n});i=end}return out}
 function pageList(solution=show){return paginate(items,solution)}
 function estimate(){let p=plan();$('estimate').textContent=`${p.length} Rätsel · ${paginate(p,false).length} Rätselseiten · ${paginate(p,true).length} Lösungsseiten (ohne Einleitung)${p.length>300?' · Maximum 300!':''}`}
 $('mixed').onchange=()=>{$('mixfields').hidden=!$('mixed').checked;for(let id of ['type','level','count'])$(id).disabled=$('mixed').checked;estimate()};for(let id of ['mix0','mix1','mix2','mix3','mix4','mix5','multilevel','multisol','perpage','solpage'])$(id).addEventListener('change',()=>{estimate();render()});
+updateMultiControls();
 // Independent verifier: reconstruct constraints from grid coordinates, not generator peers.
 function audit(item,seen=new Set()){
  const coords=[],index=new Map(),units=[];
@@ -170,16 +435,24 @@ function audit(item,seen=new Set()){
  let count=0,nodes=0,aborted=false,first=null;const deadline=Date.now()+2500;
  function search(){if(++nodes>300000||(nodes%256===0&&Date.now()>deadline)){aborted=true;return}let best=-1,mask=0,min=10;for(let i=0;i<n;i++)if(!board[i]){let m=511;for(let j of memberships[i])m&=~used[j];if(!m)return;let k=0;for(let b=m;b;b&=b-1)k++;if(k<min){best=i;mask=m;min=k;if(k===1)break}}if(best<0){count++;if(!first)first=board.slice();return}while(mask){let b=mask&-mask;mask^=b;board[best]=Math.log2(b)+1;for(let j of memberships[best])used[j]|=b;search();for(let j of memberships[best])used[j]&=~b;board[best]=0;if(count>=2||aborted)return}}
  search();if(aborted)return fail('Prüflimit erreicht');if(count!==1)return fail(count?'Mehrere Lösungen':'Keine Lösung');if(first.some((d,i)=>d!==a[i]))return fail('Lösung stimmt nicht überein');
- const analysis=logic(item.model,p,true),tier=analysis.tier;if(analysis.status==='solved'&&analysis.board.some((d,i)=>d!==a[i]))return fail('Logik widerspricht Lösung');if(item.type==='classic'&&!matchesTier(tier ?? 4,item.level))return fail('Technikstufe stimmt nicht');return {ok:true,key,tier,nodes,analysis};
+ const analysis=logic(item.model,p,true),tier=analysis.tier;if(analysis.status==='solved'&&analysis.board.some((d,i)=>d!==a[i]))return fail('Logik widerspricht Lösung');const requested=item.rating===undefined?(item.type==='classic'?item.level:null):item.rating;if(requested!==null && (item.strict ? tier!==requested : !matchesTier(tier ?? 4,requested)))return fail('Technikstufe stimmt nicht');return {ok:true,key,tier,nodes,analysis};
 }
+const generationAttemptLimit=160;
 let report=null,working=false;
-async function generate(){if(working||exporting)return;working=true;let controls=[...document.querySelectorAll('button,input,select')],states=controls.map(x=>x.disabled);controls.forEach(x=>x.disabled=true);$('progress').value=0;try{let jobs=plan(),next=[],seen=new Set(),records=[],rejected=0;if(!jobs.length||jobs.length>300)throw Error('Bitte 1 bis 300 Rätsel auswählen.');for(let k=0;k<jobs.length;k++){let {type,density}=jobs[k],m=build(layouts[type]),level=[.52,.43,.36,.29].indexOf(density),desired=type==='classic'?level:null,accepted=false;for(let attempt=0;attempt<160;attempt++){if(attempt%4===0){$('status').textContent=`${k} / ${jobs.length} unabhängig geprüft · Versuch ${attempt+1}`;await new Promise(r=>setTimeout(r,0))}let result=candidate(m,density,desired);if(!result)continue;let item={type,model:m,answer:result.a,puzzle:result.p,rating:desired,level},check=audit(item,seen);if(!check.ok){rejected++;continue}seen.add(check.key);item.analysis=check.analysis;next.push(item);records.push({index:k+1,type,level,techniqueTier:check.tier,logic:check.analysis,cellCoordinates:m.cells,puzzle:item.puzzle.slice(),answer:item.answer.slice(),clues:item.puzzle.filter(Boolean).length,unique:true,solutionValid:true,nodes:check.nodes});accepted=true;break}if(!accepted)throw Error(`Rätsel ${k+1}: Prüflimit / keine passende Variante. Vorherige Sammlung bleibt erhalten.`);$('progress').value=(k+1)/jobs.length;await new Promise(r=>setTimeout(r,0))}items=next;model=items[0].model;show=false;page=0;report={version:releaseVersion,schemaVersion:2,created:new Date().toISOString(),count:items.length,rejected,records};render();$('quality').textContent=`Mathematisch bestanden: ${items.length}/${items.length} · verworfene Kandidaten: ${rejected}`;$('status').textContent='Sammlung geprüft. Export freigegeben.'}catch(e){$('status').textContent=e.message}finally{controls.forEach((x,i)=>x.disabled=states[i]);working=false;render()}}
-function exportAllowed(){if(working||!report||report.count!==items.length||!items.length){$('status').textContent='Keine geprüfte Sammlung vorhanden.';return false}return true}
+async function generate(){if(working||exporting)return;working=true;let controls=[...document.querySelectorAll('button,input,select')],states=controls.map(x=>x.disabled);controls.forEach(x=>x.disabled=true);$('progress').value=0;try{let jobs=plan(),next=[],seen=new Set(),records=[],rejected=0;if(!jobs.length||jobs.length>300)throw Error('Bitte 1 bis 300 Rätsel auswählen.');for(let k=0;k<jobs.length;k++){let {type,density,desired,strict=false}=jobs[k],m=build(layouts[type]),level=desired??levels.indexOf(density),accepted=false;for(let attempt=0;attempt<generationAttemptLimit;attempt++){if(attempt%4===0){$('status').textContent=`${k} / ${jobs.length} unabhängig geprüft · Versuch ${attempt+1}`;await new Promise(r=>setTimeout(r,0))}let result=strict&&desired>=2?targetedMulti(m,desired):candidate(m,density,desired,strict);if(!result)continue;let item={type,model:m,answer:result.a,puzzle:result.p,rating:desired,strict,level},check=audit(item,seen);if(!check.ok){rejected++;continue}seen.add(check.key);item.analysis=check.analysis;next.push(item);records.push({index:k+1,type,level,requestedTechniqueTier:desired,strictTechniqueTier:strict||desired===3,techniqueTier:check.tier,logic:check.analysis,cellCoordinates:m.cells,puzzle:item.puzzle.slice(),answer:item.answer.slice(),clues:item.puzzle.filter(Boolean).length,unique:true,solutionValid:true,nodes:check.nodes});accepted=true;break}if(!accepted){
+  const sameGroup=job=>job.type===type && job.desired===desired;
+  const done=jobs.slice(0,k).filter(sameGroup).length;
+  const wanted=jobs.filter(sameGroup).length;
+  const label=({classic:'Klassisch',triple:'Triple',samurai:'Samurai'})[type];
+  const detail=desired===3?' mit vollständiger fortgeschrittener Technikspur':'';
+  throw Error(`${label} ${difficultyNames[desired]??''}: ${done} von ${wanted} erstellt${detail}. Bei Buchrätsel ${k+1} wurde das Limit von ${generationAttemptLimit} Versuchen erreicht. Die neue Sammlung wurde verworfen. Eine vorhandene Sammlung bleibt erhalten.`);
+}$('progress').value=(k+1)/jobs.length;await new Promise(r=>setTimeout(r,0))}items=next;model=items[0].model;show=false;page=0;report={version:releaseVersion,schemaVersion:2,created:new Date().toISOString(),count:items.length,rejected,records};render();$('quality').textContent=`Mathematisch bestanden: ${items.length}/${items.length} · verworfene Kandidaten: ${rejected}`;$('status').textContent='Sammlung geprüft. Export freigegeben.'}catch(e){$('status').textContent=e.message}finally{controls.forEach((x,i)=>x.disabled=states[i]);working=false;render()}}
+function exportAllowed(){if(working||exporting||!report||report.count!==items.length||!items.length){$('status').textContent='Keine geprüfte Sammlung vorhanden.';return false}return true}
 
-function grid(item,printScale=null){let {model:m,answer,puzzle}=item;let s=36,pad=12,w=(Math.max(...m.cells.map(c=>c[1]))+1)*s+2*pad,h=(Math.max(...m.cells.map(c=>c[0]))+1)*s+2*pad,stroke=Math.max(.5,Math.min(3,Number($('line').value)||1)),fs=Math.max(12,Math.min(30,Number($('font').value)||23));if(printScale){stroke=Math.max(stroke,.75/(.24*printScale));fs=Math.max(fs,7/(.24*printScale));if(fs>33)throw Error('Raster für KDP zu klein. Bitte weniger Lösungen pro Seite oder ein grösseres Format wählen.');}let out=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="100%" height="100%" fill="white"/>`;for(let [i,[r,c]] of m.cells.entries()){let x=pad+c*s,y=pad+r*s;out+=`<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${show&&puzzle[i]?$('shade').value:'white'}"/>`}let edges=new Map();function edge(x,y,X,Y,t){let k=[x,y,X,Y].join(',');edges.set(k,Math.max(edges.get(k)||0,t))}for(let [r,c] of m.offsets)for(let i=0;i<=9;i++)for(let j=0;j<9;j++){edge(c+j,r+i,c+j+1,r+i,i%3===0?stroke*2.5:stroke);edge(c+i,r+j,c+i,r+j+1,i%3===0?stroke*2.5:stroke)}for(let [k,t] of edges){let [x,y,X,Y]=k.split(',').map(Number);out+=`<line x1="${pad+x*s}" y1="${pad+y*s}" x2="${pad+X*s}" y2="${pad+Y*s}" stroke="black" stroke-width="${t}" stroke-linecap="square"/>`}for(let [i,[r,c]] of m.cells.entries()){let d=(show?answer:puzzle)[i];if(d)out+=`<text x="${pad+(c+.5)*s}" y="${pad+(r+.5)*s}" text-anchor="middle" dominant-baseline="central" font-family="${$('family').value}" font-size="${fs}" font-weight="${$('bold').checked?'bold':'normal'}">${d}</text>`} return {w,h,body:out.slice(out.indexOf('>')+1)}}
+function grid(item,printScale=null){let {model:m,answer,puzzle}=item;let s=36,pad=12,w=(Math.max(...m.cells.map(c=>c[1]))+1)*s+2*pad,h=(Math.max(...m.cells.map(c=>c[0]))+1)*s+2*pad,stroke=Math.max(.5,Math.min(3,Number($('line').value)||1)),fs=Math.max(12,Math.min(30,Number($('font').value)||23));if(printScale){stroke=Math.max(stroke,1/(.24*printScale));fs=Math.max(fs,7/(.24*printScale));if(fs>33)throw Error('Raster für KDP zu klein. Bitte weniger Lösungen pro Seite oder ein grösseres Format wählen.');}let out=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="100%" height="100%" fill="white"/>`;for(let [i,[r,c]] of m.cells.entries()){let x=pad+c*s,y=pad+r*s;out+=`<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${show&&puzzle[i]?$('shade').value:'white'}"/>`}let edges=new Map();function edge(x,y,X,Y,t){let k=[x,y,X,Y].join(',');edges.set(k,Math.max(edges.get(k)||0,t))}for(let [r,c] of m.offsets)for(let i=0;i<=9;i++)for(let j=0;j<9;j++){edge(c+j,r+i,c+j+1,r+i,i%3===0?stroke*2.5:stroke);edge(c+i,r+j,c+i,r+j+1,i%3===0?stroke*2.5:stroke)}for(let [k,t] of edges){let [x,y,X,Y]=k.split(',').map(Number);out+=`<line x1="${pad+x*s}" y1="${pad+y*s}" x2="${pad+X*s}" y2="${pad+Y*s}" stroke="black" stroke-width="${t}" stroke-linecap="square"/>`}for(let [i,[r,c]] of m.cells.entries()){let d=(show?answer:puzzle)[i];if(d)out+=`<text x="${pad+(c+.5)*s}" y="${pad+(r+.5)*s}" text-anchor="middle" dominant-baseline="central" font-family="${$('family').value}" font-size="${fs}" font-weight="${$('bold').checked?'bold':'normal'}">${d}</text>`} return {w,h,body:out.slice(out.indexOf('>')+1)}}
 function settings(){let f=$('format').value==='custom'?[Number($('width').value),Number($('height').value)]:$('format').value.split(',').map(Number);return {W:Math.round(300*Math.max(3,Math.min(15,f[0]||5.5))),H:Math.round(300*Math.max(3,Math.min(15,f[1]||8.5))),margin:300*Math.max(.2,Math.min(1,Number($('margin').value)||.4)),gap:300*Math.max(.05,Math.min(1,Number($('gap').value)||.2))}}
 function per(){return Number($(show?'solpage':'perpage').value)}
-function pageSVG(p,spec=null,entry=pageList()[p]){let {W,H,margin,gap}=settings(),left=spec?.left??margin,right=spec?.right??margin,top=spec?.top??margin,bottom=spec?.bottom??margin,n=entry.n,cols=show&&n>=4?2:1,rows=Math.ceil(n/cols),sw=(W-left-right-(cols-1)*gap)/cols,sh=(H-top-bottom-(rows-1)*gap)/rows,body='<rect width="100%" height="100%" fill="white"/>';entry.items.forEach((item,i)=>{let g=grid(item),fs=(spec?Math.max.bind(null,7/.24):x=>x)(Math.min((cols===2?24:32)*Math.max(.6,Math.min(1.5,Number($('heading').value)/100||1)),sw/18)),titleGap=300/25.4*(item.type==='classic'?2.5:4),titleSpace=fs+titleGap,scale=Math.min(sw/g.w,Math.max(1,sh-titleSpace)/g.h)*(!show&&item.type==='classic'?Math.max(.65,Math.min(1,Number($('classicSize').value)/100||.9)):1),x=left+(i%cols)*(sw+gap)+(sw-g.w*scale)/2,y=top+Math.floor(i/cols)*(sh+gap)+(sh-g.h*scale+titleSpace)/2-6*scale,titleY=spec?Math.max(y+12*scale-titleGap-fs*.22,top+fs):y+12*scale-titleGap-fs*.22,num=Math.max(1,Math.floor(Number($('start').value)||1))+entry.start+i;if(spec)g=grid(item,scale);body+=`<text x="${x+g.w*scale/2}" y="${titleY}" font-family="Arial" font-size="${fs}" text-anchor="middle">${show?'Lösung ':''}${item.type==='classic'?'Sudoku':item.type==='triple'?'Triple':'Samurai'} ${num}${$('difficulty').checked?' | '+(item.analysis.status==='incomplete'?'Logik offen':['Leicht','Mittel','Schwer','Fortgeschritten'][item.analysis.tier]):''}</text><g transform="translate(${x} ${y}) scale(${scale})">${g.body.replace(/<\/svg>$/,'')}</g>`});if(spec){body+=`<text x="${spec.odd?W-right:left}" y="${H-bottom+33}" text-anchor="${spec.odd?'end':'start'}" font-family="Arial" font-size="30">${spec.number}</text>`;}else if($('numbers').checked){let pn=Math.max(1,Math.floor(Number($('firstpage').value)||1))+p+(show?pageList(false).length:0);body+=`<text x="${pn%2?W-margin:margin}" y="${H-Math.max(90,margin/2)}" text-anchor="${pn%2?'end':'start'}" font-family="Arial" font-size="30">${pn}</text>`}return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${body}</svg>`}
+function pageSVG(p,spec=null,entry=pageList()[p]){let {W,H,margin,gap}=settings(),left=spec?.left??margin,right=spec?.right??margin,top=spec?.top??margin,bottom=spec?.bottom??margin,n=entry.n,cols=show&&n>=4?2:1,rows=Math.ceil(n/cols),sw=(W-left-right-(cols-1)*gap)/cols,sh=(H-top-bottom-(rows-1)*gap)/rows,body='<rect width="100%" height="100%" fill="white"/>';entry.items.forEach((item,i)=>{let g=grid(item),fs=!show?50:(spec?Math.max.bind(null,7/.24):x=>x)(Math.min((cols===2?24:32)*Math.max(.6,Math.min(1.5,Number($('heading').value)/100||1)),sw/18)),titleGap=300/25.4*(item.type==='classic'?2.5:4),titleSpace=fs+titleGap,scale=Math.min(sw/g.w,Math.max(1,sh-titleSpace)/g.h)*(!show&&item.type==='classic'?Math.max(.65,Math.min(1,Number($('classicSize').value)/100||.9)):1),x=left+(i%cols)*(sw+gap)+(sw-g.w*scale)/2,y=top+Math.floor(i/cols)*(sh+gap)+(sh-g.h*scale+titleSpace)/2-6*scale,titleY=spec?Math.max(y+12*scale-titleGap-fs*.22,top+fs):y+12*scale-titleGap-fs*.22,num=Math.max(1,Math.floor(Number($('start').value)||1))+entry.start+i;if(spec)g=grid(item,scale);body+=`<text x="${x+g.w*scale/2}" y="${titleY}" font-family="Arial" font-size="${fs}" text-anchor="middle">${show?'Lösung ':''}${item.type==='classic'?'Sudoku':item.type==='triple'?'Triple':'Samurai'} ${num}${$('difficulty').checked?' | '+(item.analysis.status==='incomplete'?'Logik offen':difficultyNames[item.analysis.tier]):''}</text><g transform="translate(${x} ${y}) scale(${scale})">${g.body.replace(/<\/svg>$/,'')}</g>`});if(spec){body+=`<text x="${spec.odd?W-right:left}" y="${H-bottom+33}" text-anchor="${spec.odd?'end':'start'}" font-family="Arial" font-size="30">${spec.number}</text>`;}else if($('numbers').checked){let pn=Math.max(1,Math.floor(Number($('firstpage').value)||1))+p+(show?pageList(false).length:0);body+=`<text x="${pn%2?W-margin:margin}" y="${H-Math.max(90,margin/2)}" text-anchor="${pn%2?'end':'start'}" font-family="Arial" font-size="30">${pn}</text>`}return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${body}</svg>`}
 function render(){if(!items.length)return;page=Math.max(0,Math.min(page,pageList().length-1));$('preview').innerHTML=pageSVG(page);$('pageinfo').textContent=`Seite ${page+1} / ${pageList().length}`;$('toggle').textContent=show?'Rätsel anzeigen':'Lösung anzeigen';let total=pageList().length;$('summary').textContent=`${items.length} Sudokus · ${pageList(false).length} Rätselseiten · ${pageList(true).length} Lösungsseiten`; $('jump').value=page+1;$('jump').max=total;$('prev').disabled=page===0;$('next').disabled=page===total-1; thumbnails()}
 function thumbnails(){let el=$('overview');el.replaceChildren();if(!$('thumbdetails').open||!items.length)return;let total=pageList().length,start=Math.max(0,Math.min(page-5,total-12));for(let i=start;i<Math.min(total,start+12);i++){let b=document.createElement('button');b.innerHTML=pageSVG(i)+`<span>${i+1}</span>`;b.setAttribute('aria-current',String(i===page));b.onclick=()=>{page=i;render()};el.appendChild(b)}}
 $('thumbdetails').ontoggle=thumbnails;$('go').onclick=()=>{page=Math.max(0,Math.floor(Number($('jump').value)||1)-1);render()};$('jump').onchange=$('go').onclick;
@@ -313,18 +586,37 @@ function escapeXML(value) {
 function introPage(W,H,spec,title,guide) {
   const center=(W+spec.left-spec.right)/2;
   const text=(x,y,size,value,anchor='start')=>`<text x="${x}" y="${y}" font-family="Arial" font-size="${size}" text-anchor="${anchor}">${escapeXML(value)}</text>`;
-  const lines=[
-    'Fülle die leeren Felder mit den Zahlen 1 bis 9.',
-    'Jede Zahl kommt pro Zeile, Spalte und',
-    '3 × 3-Block genau einmal vor.',
-    'Beginne mit fast vollständigen Zeilen,',
-    'Spalten oder Blöcken. Prüfe, welche Zahl fehlt',
-    'und in welches Feld sie passt.',
-    'Bei überlappenden Sudokus gilt jede Zahl',
-    'im gemeinsamen Feld für beide Raster.'
+  const side=Math.min(W-spec.left-spec.right,900);
+  const cell=side/9, x=center-side/2, y=spec.top+185;
+  const example='530070000600195000098000060800060003400803001700020006060000280000419005000080079';
+  const marks=['#ededed','#dbdbdb','#b8b8b8'];
+  let diagram=`<rect x="${x}" y="${y}" width="${side}" height="${side}" fill="white"/>`;
+  for (let r=0;r<9;r++) for (let c=0;c<9;c++) {
+    const left=x+c*cell, top=y+r*cell, value=example[r*9+c];
+    const fill=r===4?marks[0]:c===4?marks[1]:r<3&&c<3?marks[2]:null;
+    if (fill) diagram+=`<rect x="${left}" y="${top}" width="${cell}" height="${cell}" fill="${fill}"/>`;
+    if (value!=='0') diagram+=text(left+cell/2,top+cell*.69,cell*.57,value,'middle');
+  }
+  for (let i=0;i<=9;i++) {
+    const weight=i%3===0?10:4.2;
+    diagram+=`<path d="M ${x+i*cell} ${y} v ${side} M ${x} ${y+i*cell} h ${side}" fill="none" stroke="black" stroke-width="${weight}"/>`;
+  }
+  const paragraphs=[
+    ['Zeile','In jeder Zeile steht jede Ziffer von 1 bis 9 genau einmal.',
+      'Prüfe bei der hell markierten Zeile zuerst, welche Zahlen fehlen.'],
+    ['Spalte','Auch in jeder Spalte steht jede Ziffer genau einmal.',
+      'Streiche für ein freies Feld Zahlen, die bereits in seiner Spalte stehen.'],
+    ['3 × 3-Block','Die dickeren Linien trennen neun Blöcke mit je neun Feldern.',
+      'Prüfe Zeile, Spalte und Block. Bleibt nur eine Ziffer übrig, trage sie ein.']
   ];
-  const body=guide?text(spec.left,spec.top+75,62,'So löst du Sudoku')+
-    lines.map((line,i)=>text(spec.left,spec.top+170+i*62,39,line)).join(''):
+  const writing=paragraphs.map(([label,...lines],i)=>{
+    const top=y+side+170+i*235;
+    const origin=spec.left+18;
+    const copySize=Math.min(36,(W-spec.left-spec.right-40)/39);
+    return `<rect x="${origin}" y="${top-34}" width="34" height="34" fill="${marks[i]}" stroke="black" stroke-width="4.2"/>`+
+      text(origin+54,top,44,label)+lines.map((line,j)=>text(origin,top+62+j*54,copySize,line)).join('');
+  }).join('');
+  const body=guide?text(center,spec.top+75,62,'So löst du Sudoku','middle')+diagram+writing:
     text(center,H*.37,Math.min(108,(W-spec.left-spec.right)/(title.length*.95)),title,'middle');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="100%" height="100%" fill="white"/>${body}</svg>`;
 }
@@ -365,7 +657,65 @@ function kdpPages() {
   }
 }
 
-async function exportBook(kind){if(!items.length||exporting)return;exporting=true;let controls=[...document.querySelectorAll('button,input,select')],states=controls.map(x=>x.disabled);controls.forEach(x=>x.disabled=true);try{let {W,H}=settings(),kdp=kind==='pdf'&&$('kdp').checked,list=kdp?kdpPages():pages(),files=[],images=[],pdf=kind==='pdf'?pdfWriter(W,H):null;for(let i=0;i<list.length;i++){let p=list[i];if(pdf&&p.entry)checkPage(p.svg,p.entry,p.solution,p.spec);let data=await raster(p.svg,W,H,pdf?'image/jpeg':'image/png');if(pdf){pdf.page(data);images.push(data);}else files.push({name:String(i+1).padStart(3,'0')+'_'+p.name+'.png',data});$('progress').value=(i+1)/list.length;$('status').textContent=`${kind.toUpperCase()}-Export: ${i+1} / ${list.length} Seiten`;await new Promise(r=>setTimeout(r,0))}const output=pdf?pdf.finish():zip(files);if(pdf){await checkPDF(output,W,H,images);report.pdf={pages:list.length,widthPx:W,heightPx:H,kdp,gridPages:list.filter(p=>p.entry).length,checkedAt:new Date().toISOString(),eachGridAndImageVerified:true};}saveFile(output,pdf?(kdp?'Sudoku_KDP_Innenteil.pdf':'Sudoku_Buch.pdf'):'Sudoku_Buch_PNG.zip');$('status').textContent=`Export erstellt: ${list.length} Seiten · ${W} × ${H} Pixel`}catch(e){$('status').textContent='Exportfehler: '+e.message}finally{controls.forEach((x,i)=>x.disabled=states[i]);exporting=false}}
+async function exportBook(kind) {
+  if (!items.length || exporting) return;
+  exporting = true;
+  const controls = [...document.querySelectorAll('button,input,select')];
+  const states = controls.map(control => control.disabled);
+  controls.forEach(control => control.disabled = true);
+  try {
+    const {W,H} = settings();
+    const kdp = kind === 'pdf' && $('kdp').checked;
+    const list = kdp ? kdpPages() : pages();
+    const filename = kind === 'pdf'
+      ? (kdp ? 'Sudoku_KDP_Innenteil.pdf' : 'Sudoku_Buch.pdf')
+      : 'Sudoku_Buch_PNG.zip';
+    const files = [], images = [];
+    const pdf = kind === 'pdf' ? pdfWriter(W,H) : null;
+    for (const [i,page] of list.entries()) {
+      if (pdf && page.entry) checkPage(page.svg,page.entry,page.solution,page.spec);
+      const data = await raster(page.svg,W,H,pdf ? 'image/jpeg' : 'image/png');
+      if (pdf) {
+        pdf.page(data);
+        images.push(data);
+      } else {
+        files.push({name:String(i+1).padStart(3,'0')+'_'+page.name+'.png',data});
+      }
+      $('progress').value = (i+1)/list.length;
+      $('status').textContent = `${kind.toUpperCase()}-Export: ${i+1} / ${list.length} Seiten`;
+      await new Promise(resolve => setTimeout(resolve,0));
+    }
+    const output = pdf ? pdf.finish() : zip(files);
+    if (pdf) {
+      await checkPDF(output,W,H,images);
+      const digest = globalThis.crypto?.subtle
+        ? await crypto.subtle.digest('SHA-256',await output.arrayBuffer())
+        : null;
+      const firstNumber = Math.max(1,Math.floor(Number($('start').value)||1));
+      report.pdf = {
+        filename,sha256:digest ? Array.from(new Uint8Array(digest),
+          byte => byte.toString(16).padStart(2,'0')).join('') : null,
+        pages:list.length,widthPx:W,heightPx:H,kdp,
+        gridPages:list.filter(page => page.entry).length,
+        checkedAt:new Date().toISOString(),eachGridAndImageVerified:true,
+        pageMap:list.map((page,i) => ({
+          page:i+1,kind:page.entry ? (page.solution ? 'solution' : 'puzzle') : 'frontOrBlank',
+          puzzles:page.entry ? page.entry.items.map((_,slot) => ({
+            record:page.entry.start+slot+1,
+            printedNumber:firstNumber+page.entry.start+slot
+          })) : []
+        }))
+      };
+    }
+    saveFile(output,filename);
+    $('status').textContent = `Export erstellt: ${list.length} Seiten · ${W} × ${H} Pixel`;
+  } catch (error) {
+    $('status').textContent = 'Exportfehler: '+error.message;
+  } finally {
+    controls.forEach((control,i) => control.disabled = states[i]);
+    exporting = false;
+  }
+}
 $('allpdf').onclick=()=>exportBook('pdf');$('allpng').onclick=()=>exportBook('png');
 $('png').onclick=async()=>{if(!items.length||exporting)return;try{let {W,H}=settings();saveFile(new Blob([await raster(source(),W,H,'image/png')],{type:'image/png'}),`Sudoku_${show?'Loesung':'Raetsel'}_${String(page+1).padStart(3,'0')}.png`)}catch(e){$('status').textContent=e.message}};
 for(const id of ['svg','png','allpdf','printpdf','allsvg','allpng']){const handler=$(id).onclick;$(id).onclick=function(){if(exportAllowed())return handler.call(this)}}
